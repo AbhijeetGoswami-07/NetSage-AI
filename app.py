@@ -2,6 +2,7 @@
 import os
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 from database import db
 from models.case import SUPPORTED_CATEGORIES
 from services.case_service import initialize, create_case
@@ -25,24 +26,96 @@ def inject_custom_css() -> None:
         <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
-        /* ============ BASE & CANVAS ============ */
-        html, body, .stApp {
-            background: radial-gradient(circle at 15% 15%, #0f172a 0%, #070b14 100%) !important;
+        /* ============ COLOR BENDS DYNAMIC BACKGROUND ============ */
+        html, body {
+            background-color: #060911 !important;
             color: #e2e8f0 !important;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+            overflow-x: hidden !important;
+        }
+
+        .stApp {
+            background-color: #060911 !important;
+            background-image: 
+                radial-gradient(circle at 10% 15%, rgba(255, 92, 122, 0.45) 0%, transparent 45%),
+                radial-gradient(circle at 90% 12%, rgba(138, 92, 255, 0.50) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(0, 255, 209, 0.35) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(255, 92, 122, 0.40) 0%, transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(138, 92, 255, 0.50) 0%, transparent 50%) !important;
+            background-attachment: fixed !important;
+            background-size: 150% 150% !important;
+            animation: colorBendsFluidWave 16s ease-in-out infinite alternate !important;
+        }
+
+        @keyframes colorBendsFluidWave {
+            0% {
+                background-position: 0% 0%;
+                filter: hue-rotate(0deg) saturate(1.2);
+            }
+            50% {
+                background-position: 100% 50%;
+                filter: hue-rotate(25deg) saturate(1.4);
+            }
+            100% {
+                background-position: 40% 100%;
+                filter: hue-rotate(-20deg) saturate(1.2);
+            }
+        }
+
+        /* Seamless Transparency for App Content */
+        [data-testid="stAppViewContainer"],
+        [data-testid="stMain"],
+        [data-testid="stMainBlockContainer"],
+        section.main {
+            background: transparent !important;
+            position: relative !important;
+            z-index: 1 !important;
+        }
+
+        /* Background Three.js WebGL Canvas */
+        #color-bends-bg-canvas {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            z-index: 0 !important;
+            pointer-events: none !important;
+            opacity: 0.8 !important;
+        }
+
+        /* Fullscreen WebGL Component Iframe Container */
+        div[data-testid="stCustomComponentV1"]:has(iframe),
+        div[data-testid="stCustomComponentV1"] iframe {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            min-height: 100vh !important;
+            min-width: 100vw !important;
+            z-index: 0 !important;
+            pointer-events: none !important;
+            border: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            opacity: 0.85 !important;
         }
 
         /* Top header bar in streamlit */
         header[data-testid="stHeader"] {
-            background: rgba(7, 11, 20, 0.8) !important;
-            backdrop-filter: blur(12px) !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+            background: rgba(7, 10, 18, 0.5) !important;
+            backdrop-filter: blur(14px) !important;
+            -webkit-backdrop-filter: blur(14px) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
         }
 
         /* ============ SIDEBAR MODERNIZATION ============ */
         section[data-testid="stSidebar"] {
-            background: #090d16 !important;
-            border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+            background: rgba(8, 12, 20, 0.75) !important;
+            backdrop-filter: blur(20px) !important;
+            -webkit-backdrop-filter: blur(20px) !important;
+            border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
             padding: 1.25rem 0.75rem !important;
         }
 
@@ -538,7 +611,306 @@ def inject_custom_css() -> None:
     )
 
 
+def inject_color_bends_background() -> None:
+    """Mount Three.js ColorBends shader as fixed full-screen animated background."""
+    html_code = """
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+      <style>
+        html, body {
+          margin: 0;
+          padding: 0;
+          width: 100vw;
+          height: 100vh;
+          overflow: hidden;
+          background: transparent;
+        }
+        #color-bends-bg-canvas {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100vw;
+          height: 100vh;
+          display: block;
+          pointer-events: none;
+        }
+      </style>
+    </head>
+    <body>
+    <script>
+      (function() {
+        try {
+          if (window.frameElement) {
+            window.frameElement.style.cssText = 'position:fixed!important;top:0!important;left:0!important;width:100vw!important;height:100vh!important;z-index:0!important;pointer-events:none!important;border:none!important;';
+            if (window.frameElement.parentElement) {
+              window.frameElement.parentElement.style.cssText = 'position:fixed!important;top:0!important;left:0!important;width:100vw!important;height:100vh!important;z-index:0!important;pointer-events:none!important;margin:0!important;padding:0!important;';
+            }
+          }
+        } catch(e) {}
+
+        var targetWin = window;
+        var targetDoc = document;
+        var isParent = false;
+
+        try {
+          if (window.parent && window.parent.document) {
+            targetDoc = window.parent.document;
+            targetWin = window.parent;
+            isParent = true;
+          }
+        } catch(e) {
+          isParent = false;
+        }
+
+        // Avoid duplicate initialization on Streamlit reruns
+        if (targetWin.__colorBendsLoaded) {
+          return;
+        }
+        targetWin.__colorBendsLoaded = true;
+
+        var canvas = targetDoc.getElementById('color-bends-bg-canvas');
+        if (!canvas) {
+          canvas = targetDoc.createElement('canvas');
+          canvas.id = 'color-bends-bg-canvas';
+          canvas.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0.85;display:block;';
+          if (isParent) {
+            targetDoc.body.prepend(canvas);
+          } else {
+            document.body.appendChild(canvas);
+          }
+        }
+
+        var MAX_COLORS = 8;
+        var frag = `
+          #define MAX_COLORS 8
+          uniform vec2 uCanvas;
+          uniform float uTime;
+          uniform float uSpeed;
+          uniform vec2 uRot;
+          uniform int uColorCount;
+          uniform vec3 uColors[MAX_COLORS];
+          uniform int uTransparent;
+          uniform float uScale;
+          uniform float uFrequency;
+          uniform float uWarpStrength;
+          uniform vec2 uPointer;
+          uniform float uMouseInfluence;
+          uniform float uParallax;
+          uniform float uNoise;
+          uniform int uIterations;
+          uniform float uIntensity;
+          uniform float uBandWidth;
+          varying vec2 vUv;
+
+          void main() {
+            float t = uTime * uSpeed;
+            vec2 p = vUv * 2.0 - 1.0;
+            p += uPointer * uParallax * 0.1;
+            vec2 rp = vec2(p.x * uRot.x - p.y * uRot.y, p.x * uRot.y + p.y * uRot.x);
+            vec2 q = vec2(rp.x * (uCanvas.x / uCanvas.y), rp.y);
+            q /= max(uScale, 0.0001);
+            q /= 0.5 + 0.2 * dot(q, q);
+            q += 0.2 * cos(t) - 7.56;
+            vec2 shift = vec2(0.2 * cos(t) - 7.56);
+            vec2 toward = (uPointer - rp);
+            q += toward * uMouseInfluence * 0.2;
+
+            for (int j = 0; j < 5; j++) {
+              if (j >= uIterations - 1) break;
+              vec2 rr = sin(1.5 * (q.yx * uFrequency) + 2.0 * cos(q * uFrequency));
+              q += (rr - q) * 0.15;
+              shift *= 0.85;
+            }
+
+            vec3 col = vec3(0.0);
+            float a = 1.0;
+
+            if (uColorCount > 0) {
+              vec2 s = q;
+              vec3 sumCol = vec3(0.0);
+              float cover = 0.0;
+              for (int i = 0; i < MAX_COLORS; ++i) {
+                if (i >= uColorCount) break;
+                s -= 0.01;
+                vec2 r = sin(1.5 * (s.yx * uFrequency) + 2.0 * cos(s * uFrequency));
+                float m0 = length(r + sin(5.0 * r.y * uFrequency - 3.0 * t + float(i)) / 4.0);
+                float kBelow = clamp(uWarpStrength, 0.0, 1.0);
+                float kMix = pow(kBelow, 0.3);
+                float gain = 1.0 + max(uWarpStrength - 1.0, 0.0);
+                vec2 disp = (r - s) * kBelow;
+                vec2 warped = s + disp * gain;
+                float spare = 1.0 - kBelow * gain;
+                if (spare != 0.0) warped -= shift * spare;
+                float m1 = length(warped + sin(5.0 * warped.y * uFrequency - 3.0 * t + float(i)) / 4.0);
+                float m = mix(m0, m1, kMix);
+                float w = 1.0 - exp(-uBandWidth / exp(uBandWidth * m));
+                sumCol += uColors[i] * w;
+                cover = max(cover, w);
+              }
+              col = clamp(sumCol, 0.0, 1.0);
+              a = uTransparent > 0 ? cover : 1.0;
+            } else {
+              vec2 s = q;
+              for (int k = 0; k < 3; ++k) {
+                s -= 0.01;
+                vec2 r = sin(1.5 * (s.yx * uFrequency) + 2.0 * cos(s * uFrequency));
+                float m0 = length(r + sin(5.0 * r.y * uFrequency - 3.0 * t + float(k)) / 4.0);
+                float kBelow = clamp(uWarpStrength, 0.0, 1.0);
+                float kMix = pow(kBelow, 0.3);
+                float gain = 1.0 + max(uWarpStrength - 1.0, 0.0);
+                vec2 disp = (r - s) * kBelow;
+                vec2 warped = s + disp * gain;
+                float spare = 1.0 - kBelow * gain;
+                if (spare != 0.0) warped -= shift * spare;
+                float m1 = length(warped + sin(5.0 * warped.y * uFrequency - 3.0 * t + float(k)) / 4.0);
+                float m = mix(m0, m1, kMix);
+                col[k] = 1.0 - exp(-uBandWidth / exp(uBandWidth * m));
+              }
+              a = uTransparent > 0 ? max(max(col.r, col.g), col.b) : 1.0;
+            }
+
+            col *= uIntensity;
+
+            if (uNoise > 0.0001) {
+              float n = fract(sin(dot(gl_FragCoord.xy + vec2(uTime), vec2(12.9898, 78.233))) * 43758.5453123);
+              col += (n - 0.5) * uNoise;
+              col = clamp(col, 0.0, 1.0);
+            }
+
+            vec3 rgb = (uTransparent > 0) ? col * a : col;
+            gl_FragColor = vec4(rgb, a);
+          }
+        `;
+
+        var vert = `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = vec4(position, 1.0);
+          }
+        `;
+
+        function toVec3(hex) {
+          var h = hex.replace('#', '').trim();
+          var v = h.length === 3
+            ? [parseInt(h[0] + h[0], 16), parseInt(h[1] + h[1], 16), parseInt(h[2] + h[2], 16)]
+            : [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+          return new THREE.Vector3(v[0] / 255, v[1] / 255, v[2] / 255);
+        }
+
+        var scene = new THREE.Scene();
+        var camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+        var geometry = new THREE.PlaneGeometry(2, 2);
+
+        var colors = ["#ff5c7a", "#8a5cff", "#00ffd1"];
+        var uColorsArray = Array.from({ length: MAX_COLORS }, function() { return new THREE.Vector3(0, 0, 0); });
+        var parsedColors = colors.map(toVec3);
+        for (var c = 0; c < parsedColors.length && c < MAX_COLORS; c++) {
+          uColorsArray[c].copy(parsedColors[c]);
+        }
+
+        var material = new THREE.ShaderMaterial({
+          vertexShader: vert,
+          fragmentShader: frag,
+          uniforms: {
+            uCanvas: { value: new THREE.Vector2(1, 1) },
+            uTime: { value: 0 },
+            uSpeed: { value: 0.2 },
+            uRot: { value: new THREE.Vector2(1, 0) },
+            uColorCount: { value: parsedColors.length },
+            uColors: { value: uColorsArray },
+            uTransparent: { value: 1 },
+            uScale: { value: 1.0 },
+            uFrequency: { value: 1.0 },
+            uWarpStrength: { value: 1.0 },
+            uPointer: { value: new THREE.Vector2(0, 0) },
+            uMouseInfluence: { value: 1.0 },
+            uParallax: { value: 0.5 },
+            uNoise: { value: 0.15 },
+            uIterations: { value: 1 },
+            uIntensity: { value: 1.5 },
+            uBandWidth: { value: 6.0 }
+          },
+          premultipliedAlpha: true,
+          transparent: true
+        });
+
+        var mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        var renderer = new THREE.WebGLRenderer({
+          canvas: canvas,
+          antialias: false,
+          powerPreference: 'high-performance',
+          alpha: true
+        });
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.setPixelRatio(Math.min(targetWin.devicePixelRatio || 1, 2));
+        renderer.setClearColor(0x000000, 0);
+
+        var pointerTarget = new THREE.Vector2(0, 0);
+        var pointerCurrent = new THREE.Vector2(0, 0);
+
+        function handleResize() {
+          var w = targetWin.innerWidth || document.documentElement.clientWidth || window.innerWidth || 1920;
+          var h = targetWin.innerHeight || document.documentElement.clientHeight || window.innerHeight || 1080;
+          renderer.setSize(w, h, false);
+          canvas.width = w;
+          canvas.height = h;
+          material.uniforms.uCanvas.value.set(w, h);
+          renderer.render(scene, camera);
+        }
+
+        handleResize();
+        targetWin.addEventListener('resize', handleResize);
+        window.addEventListener('resize', handleResize);
+
+        function updatePointer(e) {
+          var w = targetWin.innerWidth || window.innerWidth || 1;
+          var h = targetWin.innerHeight || window.innerHeight || 1;
+          var x = ((e.clientX) / w) * 2 - 1;
+          var y = -(((e.clientY) / h) * 2 - 1);
+          pointerTarget.set(x, y);
+        }
+
+        targetWin.addEventListener('pointermove', updatePointer);
+        window.addEventListener('pointermove', updatePointer);
+
+        var clock = new THREE.Clock();
+        var elapsed = 0;
+        var rotation = 90;
+        var autoRotate = 0;
+
+        function loop() {
+          requestAnimationFrame(loop);
+          var dt = clock.getDelta();
+          elapsed += dt;
+          material.uniforms.uTime.value = elapsed;
+
+          var deg = (rotation % 360) + autoRotate * elapsed;
+          var rad = (deg * Math.PI) / 180;
+          material.uniforms.uRot.value.set(Math.cos(rad), Math.sin(rad));
+
+          var amt = Math.min(1, dt * 8);
+          pointerCurrent.lerp(pointerTarget, amt);
+          material.uniforms.uPointer.value.copy(pointerCurrent);
+
+          renderer.render(scene, camera);
+        }
+        loop();
+      })();
+    </script>
+    </body>
+    </html>
+    """
+    components.html(html_code, height=0)
+
+
 inject_custom_css()
+inject_color_bends_background()
 initialize()
 
 
@@ -787,7 +1159,7 @@ def home_page():
     with col1:
         st.markdown(
             """
-            <div style='background:linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.8) 100%); border:1px solid rgba(56, 189, 248, 0.25); border-radius:14px; padding:1.25rem; height:100%; box-shadow:0 4px 20px rgba(0,0,0,0.25);'>
+            <div style='background:linear-gradient(135deg, rgba(25, 34, 58, 0.6) 0%, rgba(14, 20, 36, 0.75) 100%); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(255, 92, 122, 0.35); border-radius:14px; padding:1.25rem; height:100%; box-shadow:0 8px 24px rgba(0,0,0,0.3);'>
                 <div style='font-size:1.75rem; margin-bottom:0.5rem;'>⚡</div>
                 <h3 style='margin:0 0 0.5rem 0; color:#f8fafc; font-size:1.2rem;'>New Case Diagnosis</h3>
                 <p style='color:#94a3b8; font-size:0.9rem; margin-bottom:1.25rem;'>Submit real or simulated Cisco CLI command outputs to diagnose network faults with citations.</p>
@@ -802,7 +1174,7 @@ def home_page():
     with col2:
         st.markdown(
             """
-            <div style='background:linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.8) 100%); border:1px solid rgba(99, 102, 241, 0.25); border-radius:14px; padding:1.25rem; height:100%; box-shadow:0 4px 20px rgba(0,0,0,0.25);'>
+            <div style='background:linear-gradient(135deg, rgba(25, 34, 58, 0.6) 0%, rgba(14, 20, 36, 0.75) 100%); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(138, 92, 255, 0.35); border-radius:14px; padding:1.25rem; height:100%; box-shadow:0 8px 24px rgba(0,0,0,0.3);'>
                 <div style='font-size:1.75rem; margin-bottom:0.5rem;'>📊</div>
                 <h3 style='margin:0 0 0.5rem 0; color:#f8fafc; font-size:1.2rem;'>Telemetry Dashboard</h3>
                 <p style='color:#94a3b8; font-size:0.9rem; margin-bottom:1.25rem;'>Analyze fault distributions, human review agreement, and resolution verification success rates.</p>
@@ -817,7 +1189,7 @@ def home_page():
     with col3:
         st.markdown(
             """
-            <div style='background:linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.8) 100%); border:1px solid rgba(16, 185, 129, 0.25); border-radius:14px; padding:1.25rem; height:100%; box-shadow:0 4px 20px rgba(0,0,0,0.25);'>
+            <div style='background:linear-gradient(135deg, rgba(25, 34, 58, 0.6) 0%, rgba(14, 20, 36, 0.75) 100%); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(0, 255, 209, 0.35); border-radius:14px; padding:1.25rem; height:100%; box-shadow:0 8px 24px rgba(0,0,0,0.3);'>
                 <div style='font-size:1.75rem; margin-bottom:0.5rem;'>📚</div>
                 <h3 style='margin:0 0 0.5rem 0; color:#f8fafc; font-size:1.2rem;'>Case Knowledge Base</h3>
                 <p style='color:#94a3b8; font-size:0.9rem; margin-bottom:1.25rem;'>Explore 40+ pre-seeded Cisco network case studies with full configs, symptoms, and fixes.</p>
