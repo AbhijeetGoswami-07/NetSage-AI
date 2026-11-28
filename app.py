@@ -28,37 +28,37 @@ def inject_custom_css() -> None:
 
         /* ============ COLOR BENDS DYNAMIC BACKGROUND ============ */
         html, body {
-            background-color: #060911 !important;
+            background-color: #070913 !important;
             color: #e2e8f0 !important;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
             overflow-x: hidden !important;
         }
 
         .stApp {
-            background-color: #060911 !important;
+            background-color: #070913 !important;
             background-image: 
-                radial-gradient(circle at 10% 15%, rgba(255, 92, 122, 0.45) 0%, transparent 45%),
-                radial-gradient(circle at 90% 12%, rgba(138, 92, 255, 0.50) 0%, transparent 50%),
-                radial-gradient(circle at 50% 50%, rgba(0, 255, 209, 0.35) 0%, transparent 45%),
-                radial-gradient(circle at 85% 85%, rgba(255, 92, 122, 0.40) 0%, transparent 45%),
-                radial-gradient(circle at 15% 85%, rgba(138, 92, 255, 0.50) 0%, transparent 50%) !important;
+                radial-gradient(ellipse 75% 55% at 15% 10%, rgba(255, 92, 122, 0.50) 0%, transparent 60%),
+                radial-gradient(ellipse 70% 60% at 85% 15%, rgba(138, 92, 255, 0.55) 0%, transparent 65%),
+                radial-gradient(ellipse 85% 65% at 50% 55%, rgba(0, 255, 209, 0.40) 0%, transparent 58%),
+                radial-gradient(ellipse 65% 55% at 88% 85%, rgba(255, 92, 122, 0.48) 0%, transparent 55%),
+                radial-gradient(ellipse 75% 65% at 12% 90%, rgba(138, 92, 255, 0.55) 0%, transparent 60%) !important;
             background-attachment: fixed !important;
             background-size: 150% 150% !important;
-            animation: colorBendsFluidWave 16s ease-in-out infinite alternate !important;
+            animation: colorBendsFluidWave 14s ease-in-out infinite alternate !important;
         }
 
         @keyframes colorBendsFluidWave {
             0% {
                 background-position: 0% 0%;
-                filter: hue-rotate(0deg) saturate(1.2);
+                filter: hue-rotate(0deg) saturate(1.25);
             }
             50% {
-                background-position: 100% 50%;
-                filter: hue-rotate(25deg) saturate(1.4);
+                background-position: 100% 60%;
+                filter: hue-rotate(20deg) saturate(1.4);
             }
             100% {
                 background-position: 40% 100%;
-                filter: hue-rotate(-20deg) saturate(1.2);
+                filter: hue-rotate(-20deg) saturate(1.25);
             }
         }
 
@@ -104,41 +104,42 @@ def inject_custom_css() -> None:
 
         /* Top header bar in streamlit */
         header[data-testid="stHeader"] {
-            background: rgba(7, 10, 18, 0.5) !important;
-            backdrop-filter: blur(14px) !important;
-            -webkit-backdrop-filter: blur(14px) !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+            background: rgba(7, 9, 19, 0.45) !important;
+            backdrop-filter: blur(16px) !important;
+            -webkit-backdrop-filter: blur(16px) !important;
+            border-bottom: 1px solid rgba(138, 92, 255, 0.15) !important;
         }
 
         /* ============ SIDEBAR MODERNIZATION ============ */
         section[data-testid="stSidebar"] {
-            background: rgba(8, 12, 20, 0.75) !important;
-            backdrop-filter: blur(20px) !important;
-            -webkit-backdrop-filter: blur(20px) !important;
-            border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+            background: rgba(7, 9, 18, 0.82) !important;
+            backdrop-filter: blur(24px) !important;
+            -webkit-backdrop-filter: blur(24px) !important;
+            border-right: 1px solid rgba(138, 92, 255, 0.18) !important;
             padding: 1.25rem 0.75rem !important;
         }
 
         section[data-testid="stSidebar"] hr {
-            border-color: rgba(255, 255, 255, 0.08) !important;
+            border-color: rgba(138, 92, 255, 0.15) !important;
             margin: 1.25rem 0 !important;
         }
 
         /* Brand Card in Sidebar */
         .sidebar-brand-card {
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(6, 182, 212, 0.1) 100%);
-            border: 1px solid rgba(99, 102, 241, 0.3);
+            background: linear-gradient(135deg, rgba(255, 92, 122, 0.18) 0%, rgba(138, 92, 255, 0.22) 50%, rgba(0, 255, 209, 0.15) 100%);
+            border: 1px solid rgba(138, 92, 255, 0.38);
             border-radius: 12px;
             padding: 1rem;
             margin-bottom: 1rem;
             text-align: center;
+            box-shadow: 0 4px 16px rgba(138, 92, 255, 0.18);
         }
 
         .sidebar-brand-title {
             font-size: 1.35rem;
             font-weight: 800;
             letter-spacing: -0.02em;
-            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #38bdf8 100%);
+            background: linear-gradient(135deg, #ff5c7a 0%, #8a5cff 50%, #00ffd1 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin: 0;
@@ -146,7 +147,7 @@ def inject_custom_css() -> None:
 
         .sidebar-brand-tag {
             font-size: 0.72rem;
-            color: #94a3b8;
+            color: #cbd5e1;
             letter-spacing: 0.05em;
             text-transform: uppercase;
             font-weight: 600;
@@ -157,22 +158,23 @@ def inject_custom_css() -> None:
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(16, 185, 129, 0.15);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            color: #34d399;
+            background: rgba(0, 255, 209, 0.15);
+            border: 1px solid rgba(0, 255, 209, 0.45);
+            color: #00ffd1;
             font-size: 0.72rem;
             font-weight: 600;
             padding: 0.25rem 0.65rem;
             border-radius: 9999px;
             margin-top: 0.6rem;
+            box-shadow: 0 0 10px rgba(0, 255, 209, 0.25);
         }
 
         .pulse-dot {
             width: 7px;
             height: 7px;
-            background-color: #10b981;
+            background-color: #00ffd1;
             border-radius: 50%;
-            box-shadow: 0 0 8px #10b981;
+            box-shadow: 0 0 10px #00ffd1;
             display: inline-block;
         }
 
@@ -189,28 +191,30 @@ def inject_custom_css() -> None:
         }
 
         [data-testid="stSidebar"] [role="radiogroup"] > label:hover {
-            background: rgba(255, 255, 255, 0.05) !important;
+            background: rgba(138, 92, 255, 0.12) !important;
             color: #f1f5f9 !important;
-            border-left: 3px solid #6366f1 !important;
+            border-left: 3px solid #ff5c7a !important;
             padding-left: 1rem !important;
         }
 
         [data-testid="stSidebar"] [role="radiogroup"] > label[data-checked="true"] {
-            background: linear-gradient(90deg, rgba(99, 102, 241, 0.2) 0%, rgba(99, 102, 241, 0.05) 100%) !important;
-            border: 1px solid rgba(99, 102, 241, 0.35) !important;
-            border-left: 3px solid #6366f1 !important;
+            background: linear-gradient(90deg, rgba(138, 92, 255, 0.3) 0%, rgba(0, 255, 209, 0.12) 100%) !important;
+            border: 1px solid rgba(138, 92, 255, 0.45) !important;
+            border-left: 3px solid #00ffd1 !important;
             color: #ffffff !important;
             font-weight: 600 !important;
+            box-shadow: 0 0 12px rgba(0, 255, 209, 0.15) !important;
         }
 
         /* Sidebar stats box */
         .sidebar-telemetry {
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(15, 20, 36, 0.65);
+            border: 1px solid rgba(138, 92, 255, 0.2);
             border-radius: 10px;
             padding: 0.85rem;
             margin-top: 1rem;
             font-size: 0.8rem;
+            backdrop-filter: blur(12px);
         }
 
         .telemetry-item {
@@ -221,21 +225,23 @@ def inject_custom_css() -> None:
         }
 
         .telemetry-val {
-            color: #38bdf8;
+            color: #00ffd1;
             font-weight: 600;
             font-family: 'JetBrains Mono', monospace;
         }
 
         /* ============ HERO & PAGE HEADERS ============ */
         .page-header {
-            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            background: linear-gradient(135deg, rgba(22, 28, 48, 0.7) 0%, rgba(14, 18, 34, 0.8) 100%) !important;
+            backdrop-filter: blur(16px) !important;
+            -webkit-backdrop-filter: blur(16px) !important;
+            border: 1px solid rgba(138, 92, 255, 0.25) !important;
             border-radius: 16px !important;
             padding: 1.75rem 2rem !important;
             margin-bottom: 1.75rem !important;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4), 0 0 25px rgba(138, 92, 255, 0.18) !important;
         }
 
         .page-header::before {
@@ -244,8 +250,8 @@ def inject_custom_css() -> None:
             top: 0;
             left: 0;
             right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #6366f1 0%, #06b6d4 50%, #3b82f6 100%);
+            height: 3px;
+            background: linear-gradient(90deg, #ff5c7a 0%, #8a5cff 50%, #00ffd1 100%);
         }
 
         .page-header h1 {
@@ -259,7 +265,7 @@ def inject_custom_css() -> None:
 
         .page-header p {
             margin: 0.45rem 0 0 0 !important;
-            color: #94a3b8 !important;
+            color: #cbd5e1 !important;
             font-size: 1rem !important;
             line-height: 1.5 !important;
         }
@@ -269,8 +275,9 @@ def inject_custom_css() -> None:
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(16, 22, 40, 0.65);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(138, 92, 255, 0.2);
             border-radius: 12px;
             padding: 0.85rem 1.25rem;
             margin-bottom: 1.75rem;
@@ -283,15 +290,15 @@ def inject_custom_css() -> None:
             gap: 8px;
             font-size: 0.82rem;
             font-weight: 600;
-            color: #64748b;
+            color: #94a3b8;
         }
 
         .step-node.active {
-            color: #38bdf8;
+            color: #00ffd1;
         }
 
         .step-node.completed {
-            color: #10b981;
+            color: #8a5cff;
         }
 
         .step-badge {
@@ -307,40 +314,43 @@ def inject_custom_css() -> None:
         }
 
         .step-node.active .step-badge {
-            background: #0284c7;
-            color: white;
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+            background: #00ffd1;
+            color: #070913;
+            font-weight: 800;
+            box-shadow: 0 0 12px rgba(0, 255, 209, 0.6);
         }
 
         .step-node.completed .step-badge {
-            background: #10b981;
+            background: #8a5cff;
             color: white;
+            box-shadow: 0 0 10px rgba(138, 92, 255, 0.5);
         }
 
         .step-divider {
             flex: 1;
             height: 2px;
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(138, 92, 255, 0.2);
         }
 
         /* ============ METRIC CARDS ============ */
         .stMetric {
-            background: linear-gradient(135deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.6) 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            background: linear-gradient(135deg, rgba(22, 28, 50, 0.65) 0%, rgba(14, 18, 35, 0.75) 100%) !important;
+            backdrop-filter: blur(14px) !important;
+            border: 1px solid rgba(138, 92, 255, 0.22) !important;
             border-radius: 14px !important;
             padding: 1.15rem 1.35rem !important;
             transition: all 0.25s ease !important;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1) !important;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25) !important;
         }
 
         .stMetric:hover {
-            border-color: rgba(99, 102, 241, 0.4) !important;
+            border-color: rgba(0, 255, 209, 0.5) !important;
             transform: translateY(-2px) !important;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 0 15px rgba(99, 102, 241, 0.2) !important;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35), 0 0 18px rgba(0, 255, 209, 0.25) !important;
         }
 
         .stMetric label {
-            color: #94a3b8 !important;
+            color: #cbd5e1 !important;
             font-size: 0.85rem !important;
             font-weight: 600 !important;
             text-transform: uppercase !important;
@@ -348,7 +358,7 @@ def inject_custom_css() -> None:
         }
 
         .stMetric [data-testid="stMetricValue"] {
-            background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%);
+            background: linear-gradient(135deg, #00ffd1 0%, #8a5cff 50%, #ff5c7a 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             font-size: 2rem !important;
@@ -358,7 +368,7 @@ def inject_custom_css() -> None:
 
         /* ============ SECTION LABELS ============ */
         .section-label {
-            color: #38bdf8 !important;
+            color: #00ffd1 !important;
             font-size: 0.78rem !important;
             font-weight: 700 !important;
             letter-spacing: 0.12em !important;
@@ -367,69 +377,57 @@ def inject_custom_css() -> None:
             display: flex;
             align-items: center;
             gap: 6px;
+            text-shadow: 0 0 10px rgba(0, 255, 209, 0.3);
         }
 
         /* ============ BUTTONS ============ */
         .stButton > button {
-            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%) !important;
+            background: linear-gradient(135deg, #ff5c7a 0%, #8a5cff 50%, #00ffd1 100%) !important;
             color: #ffffff !important;
             border: none !important;
             border-radius: 10px !important;
             padding: 0.65rem 1.4rem !important;
-            font-weight: 600 !important;
-            letter-spacing: 0.01em !important;
-            transition: all 0.2s ease !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.02em !important;
+            transition: all 0.25s ease !important;
             min-height: 44px !important;
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3) !important;
+            box-shadow: 0 4px 18px rgba(138, 92, 255, 0.45) !important;
         }
 
         .stButton > button:hover {
-            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.45) !important;
-            transform: translateY(-1px) !important;
-            filter: brightness(1.1) !important;
+            box-shadow: 0 6px 26px rgba(0, 255, 209, 0.55) !important;
+            transform: translateY(-2px) !important;
+            filter: brightness(1.15) !important;
         }
 
         .stButton > button:active {
             transform: translateY(1px) !important;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
         }
 
         .stButton > button:disabled {
-            background: #334155 !important;
+            background: #232a3d !important;
             opacity: 0.6 !important;
             cursor: not-allowed !important;
             box-shadow: none !important;
             transform: none !important;
         }
 
-        /* Secondary action button */
-        .secondary-btn button {
-            background: rgba(30, 41, 59, 0.8) !important;
-            border: 1px solid rgba(255, 255, 255, 0.12) !important;
-            box-shadow: none !important;
-            color: #cbd5e1 !important;
-        }
-
-        .secondary-btn button:hover {
-            background: rgba(51, 65, 85, 0.8) !important;
-            border-color: rgba(255, 255, 255, 0.2) !important;
-            color: #ffffff !important;
-        }
-
         /* ============ FORMS & INPUTS ============ */
         .stForm {
-            background: linear-gradient(135deg, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.6) 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            background: linear-gradient(135deg, rgba(22, 28, 50, 0.65) 0%, rgba(14, 18, 35, 0.75) 100%) !important;
+            backdrop-filter: blur(16px) !important;
+            border: 1px solid rgba(138, 92, 255, 0.25) !important;
             border-radius: 16px !important;
             padding: 1.75rem !important;
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
         }
 
         .stTextInput > div > div > input,
         .stTextArea > textarea {
-            background: #0b101b !important;
+            background: rgba(9, 12, 24, 0.85) !important;
             color: #f1f5f9 !important;
-            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            border: 1px solid rgba(138, 92, 255, 0.25) !important;
             border-radius: 10px !important;
             padding: 0.75rem 1rem !important;
             font-size: 0.95rem !important;
@@ -438,8 +436,8 @@ def inject_custom_css() -> None:
 
         .stTextInput > div > div > input:focus,
         .stTextArea > textarea:focus {
-            border-color: #38bdf8 !important;
-            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15) !important;
+            border-color: #00ffd1 !important;
+            box-shadow: 0 0 0 3px rgba(0, 255, 209, 0.25) !important;
             outline: none !important;
         }
 
@@ -451,29 +449,30 @@ def inject_custom_css() -> None:
 
         /* Select box styling */
         [data-testid="stSelectbox"] > div > div {
-            background: #0b101b !important;
-            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            background: rgba(9, 12, 24, 0.85) !important;
+            border: 1px solid rgba(138, 92, 255, 0.25) !important;
             border-radius: 10px !important;
             color: #f1f5f9 !important;
         }
 
         /* ============ CODE & TERMINAL CARDS ============ */
         .terminal-card {
-            background: #070b14;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(7, 9, 18, 0.9);
+            border: 1px solid rgba(138, 92, 255, 0.3);
             border-radius: 12px;
             overflow: hidden;
             margin: 1rem 0;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
         }
 
         .terminal-header {
-            background: #111827;
+            background: rgba(17, 22, 40, 0.9);
             padding: 0.55rem 1rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(138, 92, 255, 0.15);
         }
 
         .terminal-dots {
@@ -487,12 +486,12 @@ def inject_custom_css() -> None:
             border-radius: 50%;
         }
 
-        .dot-red { background-color: #ef4444; }
-        .dot-yellow { background-color: #f59e0b; }
-        .dot-green { background-color: #10b981; }
+        .dot-red { background-color: #ff5c7a; }
+        .dot-yellow { background-color: #8a5cff; }
+        .dot-green { background-color: #00ffd1; }
 
         .terminal-title {
-            color: #94a3b8;
+            color: #cbd5e1;
             font-size: 0.75rem;
             font-family: 'JetBrains Mono', monospace;
             font-weight: 500;
@@ -500,7 +499,7 @@ def inject_custom_css() -> None:
 
         .terminal-body {
             padding: 1rem;
-            color: #38bdf8;
+            color: #00ffd1;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.88rem;
             line-height: 1.6;
@@ -518,6 +517,65 @@ def inject_custom_css() -> None:
             border-radius: 6px;
             font-size: 0.75rem;
             font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-critical {
+            background: rgba(255, 92, 122, 0.18);
+            border: 1px solid rgba(255, 92, 122, 0.45);
+            color: #ff5c7a;
+            box-shadow: 0 0 10px rgba(255, 92, 122, 0.2);
+        }
+
+        .badge-high {
+            background: rgba(255, 92, 122, 0.15);
+            border: 1px solid rgba(255, 92, 122, 0.35);
+            color: #ff70a6;
+        }
+
+        .badge-medium {
+            background: rgba(138, 92, 255, 0.18);
+            border: 1px solid rgba(138, 92, 255, 0.45);
+            color: #8a5cff;
+            box-shadow: 0 0 10px rgba(138, 92, 255, 0.2);
+        }
+
+        .badge-low {
+            background: rgba(0, 255, 209, 0.15);
+            border: 1px solid rgba(0, 255, 209, 0.4);
+            color: #00ffd1;
+            box-shadow: 0 0 10px rgba(0, 255, 209, 0.2);
+        }
+
+        .badge-info {
+            background: rgba(0, 255, 209, 0.15);
+            border: 1px solid rgba(0, 255, 209, 0.4);
+            color: #00ffd1;
+        }
+
+        /* Diagnosis summary box */
+        .diagnosis-card {
+            background: linear-gradient(135deg, rgba(22, 28, 50, 0.7) 0%, rgba(14, 18, 35, 0.8) 100%);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(138, 92, 255, 0.38);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 1.25rem 0;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 24px rgba(138, 92, 255, 0.25);
+        }
+
+        .diagnosis-highlight {
+            background: rgba(138, 92, 255, 0.15);
+            border-left: 4px solid #ff5c7a;
+            padding: 1rem 1.25rem;
+            border-radius: 0 10px 10px 0;
+            margin: 1rem 0;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
