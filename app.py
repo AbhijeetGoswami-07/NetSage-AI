@@ -917,7 +917,7 @@ initialize()
 
 
 # =========================================================================
-# QUICK-START SAMPLE TEMPLATES (NO EMOJIS)
+# QUICK-START SAMPLE TEMPLATES
 # =========================================================================
 PRESET_TEMPLATES = {
     "Layer 2: VLAN Trunk Mismatch": {
@@ -1129,7 +1129,7 @@ def show_diagnosis(diagnosis: dict, rules: list[dict], mode: str) -> None:
 
 
 # =========================================================================
-# PAGES (NO EMOJIS)
+# STREAMLIT APPLICATION PAGES
 # =========================================================================
 
 def home_page():
@@ -1854,4 +1854,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-# @daily-sync
